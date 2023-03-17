@@ -1,7 +1,7 @@
 ## Overview
 In order to allow external ROS2 libraries/packages to know the state of each joint during simulation we developed an [O3DE Component](https://github.com/danielemorra98/o3de-extras/blob/manipulator_controller_component_pr/Gems/ROS2/Code/Source/Manipulation/JointPublisherComponent.cpp) which stores the joint names of the robotic tree (coming from the URDF description) and the `HingeJointComponent`s in a map. 
 It embodies the following ROS2 functionality:
-* a **ROS2 Publisher** of [JointState msg](https://docs.ros2.org/latest/api/sensor_msgs/msg/JointState.html) whose topic name is _< namespace >/joint_states_. (The namespace could be changed according to [1.](https://github.com/danielemorra98/o3de-extras/wiki/Joint-Publisher/_edit#component-activation)
+* a **ROS2 Publisher** of [JointState msg](https://docs.ros2.org/latest/api/sensor_msgs/msg/JointState.html) whose topic name is _< namespace >/joint_states_. (The namespace could be changed according to [Component activation: 1.](https://github.com/danielemorra98/o3de-extras/wiki/Joint-Publisher#component-activation)
 > REMEMBER: the joints names are populated automatically into the "Joint Name" field of the `ROS2FrameComponent` when importing a URDF model. Otherwise, the user could always modify them assigning a custom string.
 
 ## Component activation

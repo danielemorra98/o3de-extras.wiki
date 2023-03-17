@@ -16,3 +16,7 @@ Follow these simple steps in order to use the robotic arm controller:
 
 ## Communication between ROS2
 To figure out which joint to command with the target position value incoming from MoveIt, the component uses the map stored into the `JointPublisherComponent`. Having the same _joint_names_ between the afore mentioned map and the [trajectory message](http://docs.ros.org/en/melodic/api/trajectory_msgs/html/msg/JointTrajectory.html) is the only requirement to have full compatibility between the simulation and the external MoveIt package. If you load a robotic arm in O3DE through URDF and use the same URDF as robot description for MoveIt, you won't have any issues.
+
+### Test it
+We imported a Panda robotic arm ([URDF description](https://github.com/danielemorra98/custom_panda_moveit/blob/master/urdf/panda.urdf)) to O3DE and run [this ROS2 package](https://github.com/danielemorra98/custom_panda_moveit) for obtaining the trajectory and evaluating the motion of the robot.
+<img width="422" alt="Rviz_manipulator_demo" src="https://user-images.githubusercontent.com/48955695/225871147-db4c7f42-57b8-417b-8a61-c9de14d0e68e.png">

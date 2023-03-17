@@ -1,20 +1,34 @@
 ## Overview
-This controller manages the execution of a trajectory (desribed as a set of points in joint space domain). It is developed as an [O3DE Component](https://github.com/danielemorra98/o3de-extras/blob/manipulator_controller_component_pr/Gems/ROS2/Code/Source/Manipulation/ManipulatorControllerComponent.cpp) and embodies the following ROS2 functionality in order to communicate with MoveIt (the responsible ROS2 package for generating the trajectory):
-* an [Action server](https://github.com/danielemorra98/o3de-extras/blob/manipulator_controller_component_pr/Gems/ROS2/Code/Source/Manipulation/FollowJointTrajectoryActionServer.h) of [FollowJointTrajectory](http://docs.ros.org/en/noetic/api/control_msgs/html/action/FollowJointTrajectory.html) type is required in order to receive the trajectory coming from MoveIt. 
+The [Gripper Component](https://github.com/danielemorra98/o3de-extras/blob/manipulator_controller_component_pr/Gems/ROS2/Code/Source/Manipulation/GripperComponent.cpp) activates some physics features which mimic how a real gripper works. 
+> Currently only supported for Vacuum gripper 
 
-Every [trajectory point](http://docs.ros.org/en/melodic/api/trajectory_msgs/html/msg/JointTrajectoryPoint.html) contains a `time_to_start` variable which indicates when the robotic arm should reach that point. These points become a target for the low level Controllers (current options is between PID or FeedForward).
-At the start of the simulation or after the completion of a trajectory the controller keeps the robotic arm still at the last current position.
+This component embodies the following ROS2 functionality:
+* a **Server** of [Boolean](https://docs.ros2.org/latest/api/std_srvs/srv/SetBool.html) type which turns the gripper on/off.
+
+### Vacuum simulated physics
+The vacuum simulated effect is the resulting of the **RayCast** O3DE functionality. In a nutshell, a cone made up of multiple beams (with a length set in the _gripper_range_ field) spreads out from the Gripper entity (precisely **from its position** and along its **local x-axis**). If each of these beams collides with an object in its path, the distance _d_ between the beams source to the collision point is measured. According to that measure, three different physics behaviors are commanded:
+1.  _d_ <= 5mm : the grasped object follows the same motion of the gripper, applying directly to it the gripper velocity. 
+2.  5mm < _d_ <= gripper_range : the grasped object is affected by a force which is the result of the following math function:
+
+
 
 ## Component activation
 Follow these simple steps in order to use the robotic arm controller:
 
 0. Load the robot model from the URDF importer. 
-> REMEMBER: only Active Joints can be commanded on O3DE, so ensure that the "Use Motor" (under the "Motor Configuration" field) is set to on inside every `HingeJointComponent` of the tree (in O3DE if a joint establish the _parent_link_ -> _child_link_ connection, the corresponding `JointComponent` will be found attached to the child_entity).
-1. Add the `JointPublisherComponent` to the entity at the base of manipulator tree.  Be aware that if the "Namespace Configuration" field of the `ROS2FrameComponent` is set as **Default**, it implies that the joint name will be populated as _<base_entity_name>/<joint_name>_. If you would like to keep only the _<joint_name>_ (for the compatibility with external ROS2 packages) set the field to be **Empty**
-2. Add the `ManipulatorControllerComponent` to the entity at the base of manipulator tree.
+
+1. Add the `GripperComponent` to the entity which would behave as a gripper.
+2. Add the `ManipulatorControllerComponent` to the entity at the base of manipulator tree. Set the following parameters (currently referring only to the vacuum gripper):
+
+   1. "Gripper range": max distance beyond which the gripper is not effective.
+   2. "Gripper Cone angle": the cone opening angle responsible for the suction effect.
+   3. "Max Gripper Force": the maximum force the gripper can exert on an object (the  resultant of all beams).
+   4. "Ignore Layer Collision": set the integer value which refers to collision layer to be ignored by the gripper's beams
+   5. "Visualization toggle": set to ON if you want the beams to be shown.
+
 3. **If** you choose PID as "Controller type" then you have to add a PID set of parameters for each manipulator's joint in "PIDs Configuration" field.
 
-## Communication between ROS2
+## Communication through ROS2
 To figure out which joint to command with the target position value incoming from MoveIt, the component uses the map stored into the `JointPublisherComponent`. Having the same _joint_names_ between the afore mentioned map and the [trajectory message](http://docs.ros.org/en/melodic/api/trajectory_msgs/html/msg/JointTrajectory.html) is the only requirement to have full compatibility between the simulation and the external MoveIt package. If you load a robotic arm in O3DE through URDF and use the same URDF as robot description for MoveIt, you won't have any issues.
 
 ### Test

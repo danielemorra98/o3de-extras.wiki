@@ -17,8 +17,7 @@ Follow these simple steps in order to use the robotic arm controller:
 
 0. Load the robot model from the URDF importer. 
 
-1. Add the `GripperComponent` to the entity which would behave as a gripper.
-2. Add the `ManipulatorControllerComponent` to the entity at the base of manipulator tree. Set the following parameters (currently referring only to the vacuum gripper):
+1. Add the `GripperComponent` to the entity which would behave as a gripper. Set the following parameters (currently referring only to the vacuum gripper):
 
    1. "Gripper range": max distance beyond which the gripper is not effective.
    2. "Gripper Cone angle": the cone opening angle responsible for the suction effect.
@@ -26,7 +25,7 @@ Follow these simple steps in order to use the robotic arm controller:
    4. "Ignore Layer Collision": set the integer value which refers to collision layer to be ignored by the gripper's beams
    5. "Visualization toggle": set to ON if you want the beams to be shown.
 
-3. **If** you choose PID as "Controller type" then you have to add a PID set of parameters for each manipulator's joint in "PIDs Configuration" field.
+2. Collision Layer settings -- TO BE CONTINUED
 
 ## Communication through ROS2
 To figure out which joint to command with the target position value incoming from MoveIt, the component uses the map stored into the `JointPublisherComponent`. Having the same _joint_names_ between the afore mentioned map and the [trajectory message](http://docs.ros.org/en/melodic/api/trajectory_msgs/html/msg/JointTrajectory.html) is the only requirement to have full compatibility between the simulation and the external MoveIt package. If you load a robotic arm in O3DE through URDF and use the same URDF as robot description for MoveIt, you won't have any issues.

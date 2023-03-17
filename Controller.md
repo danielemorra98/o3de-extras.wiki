@@ -19,4 +19,7 @@ To figure out which joint to command with the target position value incoming fro
 
 ### Test it
 We imported a Panda robotic arm ([URDF description](https://github.com/danielemorra98/custom_panda_moveit/blob/master/urdf/panda.urdf)) to O3DE and run [this ROS2 package](https://github.com/danielemorra98/custom_panda_moveit) for obtaining the trajectory and evaluating the motion of the robot.
+
 <img width="422" alt="Rviz_manipulator_demo" src="https://user-images.githubusercontent.com/48955695/225871147-db4c7f42-57b8-417b-8a61-c9de14d0e68e.png">
+
+Through the Rviz panel you can specify the end-effector target pose you want by dragging the cyan sphere and rotating the knobs. When you are satisfied you can click on _Plan & Execute_ button and MoveIt will compute and send a trajectory through the FollowJointTrajectory server.

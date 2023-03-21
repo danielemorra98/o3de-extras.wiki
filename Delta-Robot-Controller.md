@@ -1,7 +1,7 @@
 ## Overview
 This controller commands the three motors of a Delta Robot. It embodies the following ROS2 functionality:
 
-* a **Subscriber** of [JointState msg](https://docs.ros2.org/latest/api/sensor_msgs/msg/JointState.html) type whose topic name is _< namespace >/desired_joint_state_ (The namespace could be changed as explained in [Component activation: 1.](https://github.com/danielemorra98/o3de-extras/wiki/Joint-Publisher#component-activation).
+* a **Subscriber** of [JointState msg](https://docs.ros2.org/latest/api/sensor_msgs/msg/JointState.html) type whose topic name is _< namespace >/desired_joint_state_ (The namespace could be changed as explained in [Component activation: 1](https://github.com/danielemorra98/o3de-extras/wiki/Joint-Publisher#component-activation).
 
 Whenever the subscriber listens to a new message, the controller sets the target position derived from the msg for each of the three motors. From this point on, PID controllers compute the commands and every _Simulation Tick_ they are sent to the joints.
 

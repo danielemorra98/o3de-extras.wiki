@@ -25,7 +25,7 @@ Follow these simple steps in order to use the robotic arm controller:
    4. "Ignore Layer Collision": set the integer value which refers to collision layer to be ignored by the gripper's beams
    5. "Visualization toggle": set to ON if you want the beams to be shown.
 
-2. Set the entities to be ignored:
+2. Set the entities which the gripper has not to be effective to:
    1. Add a Collision Layer inside the PhysX Configuration panel.
    2. Assign this layer to each entity representing the object you do not want the gripper to react with. This can be done inside the Collision Component panel of the specific entity.
    > Remember that if the Gripper entity owns a Collision Component, you need to add it to the Ignoring Collision Layer (the gripper should not "see" itself)

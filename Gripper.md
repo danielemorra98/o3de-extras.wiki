@@ -42,7 +42,7 @@ If you want to turn the gripper it off, run:
 ros2 service call /activate_gripper std_srvs/srv/SetBool "{ data: false }"
 ```
 
-## Test
+## Previous Tests
 ### O3DE 
 An entity simply depicted as a Box was added as a child of the End-Effector entity of a Delta Robot. 
-
+Other Box entities were introduced into the scene and represented the objects to be picked. 

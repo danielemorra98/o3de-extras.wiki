@@ -15,11 +15,20 @@ Follow these simple steps in order to use the robotic arm controller:
 3. In the "Motor Configuration" field, specify the three entities which contain the motorized hinge joints and set the parameters of the PID for each of them
 
 ## Communication between ROS2
-To figure out which joint to command with the target position value incoming from MoveIt, the component uses the map stored into the `JointPublisherComponent`. Having the same _joint_names_ between the afore mentioned map and the [trajectory message] (http://docs.ros.org/en/melodic/api/trajectory_msgs/html/msg/JointTrajectory.html) is the only requirement to have full compatibility between the simulation and the external ROS2 package.
+The controller reads JointState messages arriving on the /_< namespace >/desired_joint_state_.
+
 
 ## Test
 ### O3DE
 A Delta Robot model was imported from a URDF file. The kinematic tree had to be closen "manually" since URDF format does not allow for closed kinematics description. In order to do that the remaining required joints were added to the model. 
 
-### ROS2 External package
+### ROS2
+#### External package
 To send the joint target positions to the controller, the inverse kinematic needs to be performed. In other words, starting from a desired position of the end effector, the configuration of the robot is computed, resulting in the angles of the three motorized hinge joints. Afterwards, these are sent to the simulation. Look at [this ROS2 package](https://github.com/danielemorra98/delta_robot_ROS2) for more details.
+
+#### CLI
+To perform a fast test, you can run the following command (with the O3DE Delta Robot simulation):
+```
+ros2 topic pub /delta_robot/desired_joint_state sensor_msgs/msg/JointState \
+"{name: ['motor1', 'motor2', 'motor3'], position: [-0.2, -0.1, 0.0]}"
+```

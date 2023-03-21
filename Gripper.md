@@ -25,13 +25,18 @@ Follow these simple steps in order to use the robotic arm controller:
    4. "Ignore Layer Collision": set the integer value which refers to collision layer to be ignored by the gripper's beams
    5. "Visualization toggle": set to ON if you want the beams to be shown.
 
-2. Collision Layer settings -- TO BE CONTINUED
+2. Set the entities to be ignored:
+   1. Add a Collision Layer inside the PhysX Configuration panel.
+   2. Assign this layer to each entity representing the object you do not want the gripper to react with. This can be done inside the Collision Component panel of the specific entity.
+   > Remember that if the Gripper entity owns a Collision Component, you need to add it to the Ignoring Collision Layer (the gripper should not "see" itself)
+
 
 ## Communication through ROS2
 To figure out which joint to command with the target position value incoming from MoveIt, the component uses the map stored into the `JointPublisherComponent`. Having the same _joint_names_ between the afore mentioned map and the [trajectory message](http://docs.ros.org/en/melodic/api/trajectory_msgs/html/msg/JointTrajectory.html) is the only requirement to have full compatibility between the simulation and the external MoveIt package. If you load a robotic arm in O3DE through URDF and use the same URDF as robot description for MoveIt, you won't have any issues.
 
-### Test
-We imported a Panda robotic arm ([URDF description](https://github.com/danielemorra98/custom_panda_moveit/blob/master/urdf/panda.urdf)) to O3DE and run [this ROS2 package](https://github.com/danielemorra98/custom_panda_moveit) for obtaining the trajectory and evaluating the motion of the robot.
+## Test
+### O3DE 
+An entity simply depicted as a Box was added as a child of the End-Effector entity of a Delta Robot. 
 
 <img width="422" alt="Rviz_manipulator_demo" src="https://user-images.githubusercontent.com/48955695/225871147-db4c7f42-57b8-417b-8a61-c9de14d0e68e.png">
 

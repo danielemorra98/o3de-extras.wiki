@@ -32,12 +32,17 @@ Follow these simple steps in order to use the robotic arm controller:
 
 
 ## Communication through ROS2
-To figure out which joint to command with the target position value incoming from MoveIt, the component uses the map stored into the `JointPublisherComponent`. Having the same _joint_names_ between the afore mentioned map and the [trajectory message](http://docs.ros.org/en/melodic/api/trajectory_msgs/html/msg/JointTrajectory.html) is the only requirement to have full compatibility between the simulation and the external MoveIt package. If you load a robotic arm in O3DE through URDF and use the same URDF as robot description for MoveIt, you won't have any issues.
+In order to activate the gripper, use the ROS2 CLI through the following command:
+```
+ros2 service call /activate_gripper std_srvs/srv/SetBool "{ data: true }"
+```
+
+If you want to turn the gripper it off, run:
+```
+ros2 service call /activate_gripper std_srvs/srv/SetBool "{ data: false }"
+```
 
 ## Test
 ### O3DE 
 An entity simply depicted as a Box was added as a child of the End-Effector entity of a Delta Robot. 
 
-<img width="422" alt="Rviz_manipulator_demo" src="https://user-images.githubusercontent.com/48955695/225871147-db4c7f42-57b8-417b-8a61-c9de14d0e68e.png">
-
-Through the Rviz panel you can specify the end-effector target pose you want by dragging the cyan sphere and rotating the knobs. When you are satisfied you can click on _Plan & Execute_ button and MoveIt will compute and send a trajectory through the FollowJointTrajectory server.

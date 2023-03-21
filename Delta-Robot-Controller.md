@@ -20,7 +20,7 @@ The controller reads JointState messages arriving on the /_< namespace >/desired
 
 ## Test
 ### O3DE
-A Delta Robot model was imported from a URDF file. The kinematic tree had to be closen "manually" since URDF format does not allow for closed kinematics description. In order to do that the remaining required joints were added to the model. 
+A Delta Robot model was imported from a URDF file. The kinematic tree had to be closed "manually" since URDF format does not allow for closed kinematics description. In order to do that the remaining required joints were added to the model. 
 
 ### ROS2
 #### External package
